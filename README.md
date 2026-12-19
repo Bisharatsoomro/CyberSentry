@@ -1,43 +1,31 @@
-# CyberSentry AI — Modern Role-Based Portal
+# CyberSentry AI — Advanced Digital Forensics & Cybersecurity Platform
 
-A Flask starter platform with separate user and administrator experiences.
+CyberSentry AI is a modern Flask-based cybersecurity and digital forensics platform designed to streamline cyber incident reporting, investigation case management, suspicious-message analysis, and secure communication between users and administrators.
 
-## Included
-- User registration and login
-- Role-based admin login
-- Private user dashboard and case ownership checks
-- Case submission, status updates, investigation notes
-- Admin/user case conversation thread
-- CSRF protection, password hashing, server-side validation
-- PostgreSQL-compatible configuration for deployment
+The platform provides separate role-based portals with secure authentication, private user dashboards, case ownership protection, investigation notes, case status tracking, and administrator-managed conversations.
 
-## Run on Windows 10
-1. Install Python 3.11 or 3.12 from https://www.python.org/downloads/ and enable **Add Python to PATH**.
-2. Extract the ZIP.
-3. Double-click `run_windows.bat`.
-4. Open http://127.0.0.1:5000
-5. Register a normal user account.
+### Core Features
+- Secure user registration and authentication.
+- Role-based user and administrator portals.
+- Cyber incident and harassment reporting.
+- Investigation case creation and management.
+- AI-based suspicious-message classification.
+- Case status tracking and investigation notes.
+- Admin and user communication.
+- Password hashing and CSRF protection.
+- Server-side validation and access control.
+- PostgreSQL-compatible deployment architecture.
 
-The local run script creates a local administrator account:
-- Email: `admin@cybersentry.local`
-- Password: `ChangeMe123!`
+### Technology Stack
+- Python and Flask
+- HTML, CSS and JavaScript
+- SQLite and PostgreSQL
+- Git and GitHub
+- Render cloud deployment
 
-Change this password immediately if you use the local demo. This local account is only created if it does not already exist.
+### Project Vision
+To develop an accessible, intelligent, and secure cybersecurity ecosystem that helps individuals and organizations document cyber incidents, manage investigations, and improve digital security awareness.
 
-## Deploy free using Render
-1. Create a GitHub account and a new private repository.
-2. Upload the project files to that repository (do not upload `.env`, databases, or real evidence).
-3. Create a free Render account and choose **New + → Blueprint**. Connect your repository and select `render.yaml`.
-4. Create a free PostgreSQL database in Render. Copy its **Internal Database URL** into the web service's `DATABASE_URL` environment variable if the services are in the same region; otherwise use the External URL.
-5. Set `ADMIN_EMAIL` and a strong unique `ADMIN_PASSWORD` in the Render web service environment. Do not use the local demo password.
-6. Set a long random `SECRET_KEY` (Render can generate it).
-7. Deploy. Render assigns a public `*.onrender.com` address if the name is available.
+**Development Status:** Evolving development project / Hackathon foundation.
 
-Free hosting/database limits and policies can change. Free web services may sleep when idle. Some free database offerings expire or have limited storage/retention. Check current Render terms before relying on it for important records.
-
-## Important limitations
-- This is a hackathon/demo foundation, not production-certified digital forensics software.
-- Use synthetic or authorized case information only. Do not upload confidential evidence or personal data to free hosting.
-- Evidence upload and live threat-intelligence reputation lookups are not implemented in this version.
-- Configure backups, durable object storage, rate limiting, email verification, audit logging, and security review before real-world use.
-- SQLite is for local testing. Use PostgreSQL for hosted deployment.
+**Created By:** Bisharat Rasool Soomro
