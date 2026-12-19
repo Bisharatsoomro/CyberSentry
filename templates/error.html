@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ code }} · CyberSentry AI{% endblock %}{% block content %}<div class="empty"><div class="eyebrow">REQUEST ERROR</div><h1>{{ code }}</h1><p>{{ message }}</p><a class="button primary" href="{{ url_for('index') }}">Return home</a></div>{% endblock %}

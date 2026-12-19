@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="eyebrow"><span class="pulse"></span> INTELLIGENT DIGITAL INVESTIGATION</div>
+<h1>Clarity in a world<br>of <span>digital threats.</span></h1>
+<p class="lead">A simple, secure workspace to submit suspicious activity, follow investigations and communicate with your analyst.</p>
+<div class="hero-actions"><a class="button primary" href="{{ url_for('register') }}">Get started <span>↗</span></a><a class="button secondary" href="{{ url_for('login') }}">Sign in</a></div>
+<div class="trust-row"><span>◈ Private case workspaces</span><span>◈ Clear investigation updates</span><span>◈ Direct admin communication</span></div>
+</section>
+<section class="feature-grid"><article class="feature"><div class="feature-icon">⌁</div><h3>Submit a case</h3><p>Describe a suspicious message, scam or digital security concern in one simple form.</p></article><article class="feature"><div class="feature-icon">◉</div><h3>Track progress</h3><p>See your case status and investigation notes from your own dashboard.</p></article><article class="feature"><div class="feature-icon">↗</div><h3>Stay connected</h3><p>Ask questions and receive replies directly inside your case conversation.</p></article></section>
+{% endblock %}

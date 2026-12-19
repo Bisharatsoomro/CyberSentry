@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Users · CyberSentry AI{% endblock %}{% block content %}
+<a class="back" href="{{ url_for('admin_dashboard') }}">← Back to overview</a><div class="eyebrow">ADMIN / ACCOUNTS</div><h1>Registered users</h1><p class="muted">User accounts and their submitted case counts.</p>
+<div class="panel user-table"><div class="table-head"><span>USER</span><span>EMAIL</span><span>CASES</span><span>JOINED</span></div>{% for u in users %}<div class="table-row"><span><b>{{ u.name }}</b></span><span>{{ u.email }}</span><span>{{ u.cases|length }}</span><span>{{ u.created_at.strftime('%d %b %Y') }}</span></div>{% else %}<p class="muted">No registered users yet.</p>{% endfor %}</div>{% endblock %}

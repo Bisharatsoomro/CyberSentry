@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CyberSentry AI{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="CyberSentry AI"></a>
+<nav>{% if current_user.is_authenticated %}
+{% if current_user.role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin overview</a><a href="{{ url_for('admin_users') }}">Users</a>
+{% else %}<a href="{{ url_for('user_dashboard') }}">My dashboard</a><a href="{{ url_for('new_case') }}">Add case</a>{% endif %}
+<form method="post" action="{{ url_for('logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-button">Sign out</button></form>
+{% else %}<a href="{{ url_for('login') }}">Sign in</a><a class="nav-cta" href="{{ url_for('register') }}">Create account</a>{% endif %}</nav></header>
+<main class="shell">
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main><footer>© {{ year }} CyberSentry AI <span>·</span> Digital investigation workspace</footer>
+</body></html>

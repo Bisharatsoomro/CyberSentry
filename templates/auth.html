@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='register' else 'Sign in' }} · CyberSentry AI{% endblock %}{% block content %}
+<section class="auth-wrap"><div class="auth-card"><div class="eyebrow">CYBERSENTRY AI / SECURE ACCESS</div><h1>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h1><p class="muted">{{ 'Start a private investigation workspace.' if mode=='register' else 'Sign in to continue to your workspace.' }}</p>
+<form method="post" class="stack">{{ form.hidden_tag() }}
+{% for field in form if field.name not in ['csrf_token','submit'] %}<label>{{ field.label }}{{ field(class_='field', placeholder=field.label.text) }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>{% endfor %}
+<button class="button primary full" type="submit">{{ 'Create account' if mode=='register' else 'Sign in' }} <span>→</span></button></form>
+<p class="switch">{{ 'Already registered?' if mode=='register' else 'New to CyberSentry?' }} <a href="{{ url_for('login' if mode=='register' else 'register') }}">{{ 'Sign in' if mode=='register' else 'Create an account' }}</a></p></div></section>{% endblock %}
